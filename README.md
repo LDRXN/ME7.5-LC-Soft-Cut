@@ -564,11 +564,7 @@ Contributions are welcome!
 
 [Infineon C166 Family Instruction Set Manual](https://www.keil.com/dd/docs/datashts/infineon/c166ism.pdf)
 
----
 
-## 📜 License
-
-See the repository's applicable license terms. Copyright © 2026 **LDRXN**.
 
 ---
 
