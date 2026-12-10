@@ -1,4 +1,4 @@
-# 🚀 Bosch ME7.5 LC Soft Cut
+<h1 align="center">🚀 Bosch ME7.5 LC Soft Cut</h1>
 
 <p align="center">
   <strong>Fixed-Target Launch Control with Two-Stage Ignition Retard and OEM Output-Disable Cut</strong>
@@ -9,18 +9,16 @@
 </p>
 
 <p align="center">
-
-[![GitHub](https://img.shields.io/badge/GITHUB-LDRXN-181717?style=for-the-badge&logo=github)](https://github.com/LDRXN/ME7.5-LC-Soft-Cut)
-[![Bosch ME7.5](https://img.shields.io/badge/BOSCH-ME7.5-red?style=for-the-badge)](https://github.com/LDRXN/ME7.5-LC-Soft-Cut)
-[![Python](https://img.shields.io/badge/PYTHON-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-![Version](https://img.shields.io/badge/VERSION-V4.2-0078D4?style=for-the-badge)
-![Status](https://img.shields.io/badge/STATUS-BENCH-orange?style=for-the-badge)
-
+  <a href="https://github.com/LDRXN/ME7.5-LC-Soft-Cut"><img src="https://img.shields.io/badge/GITHUB-LDRXN-181717?style=for-the-badge&amp;logo=github" alt="GitHub"></a>
+  <a href="https://github.com/LDRXN/ME7.5-LC-Soft-Cut"><img src="https://img.shields.io/badge/BOSCH-ME7.5-red?style=for-the-badge" alt="Bosch ME7.5"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/PYTHON-3.10%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python"></a>
+  <img src="https://img.shields.io/badge/VERSION-V4.2-0078D4?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/STATUS-BENCH-orange?style=for-the-badge" alt="Status">
 </p>
 
 ---
 
-# 🖥️ Linux & Windows Versions
+## 🖥️ Linux & Windows Versions
 
 The same Python console application supports both operating systems:
 
@@ -49,7 +47,7 @@ The original BIN is never overwritten.
 
 ---
 
-# ✨ Features
+## ✨ Features
 
 - ✅ Fixed Launch Control RPM stored in FLASH
 - ✅ Two independent ignition-retard windows
@@ -69,7 +67,7 @@ The original BIN is never overwritten.
 
 ---
 
-# 🦶 Launch Control Activation
+## 🦶 Launch Control Activation
 
 The activation input is selected in the patcher:
 
@@ -97,7 +95,7 @@ The brake option selects an ECU input only. It is not a DSG software conversion 
 
 ---
 
-# 🎛️ Launch Control Configuration
+## 🎛️ Launch Control Configuration
 
 | Parameter | Default |
 |:---|---:|
@@ -117,7 +115,7 @@ No on-car RPM programming, pedal programming sequence, tachometer sweep or runti
 
 ---
 
-# ⚡ Two-Stage Soft Cut & OEM Cut
+## ⚡ Two-Stage Soft Cut & OEM Cut
 
 Example with the default nominal calibration and all activation gates satisfied:
 
@@ -145,7 +143,7 @@ When RPM drops below the upper threshold, or an activation gate fails, the patch
 
 ---
 
-# 🧠 C166 / C167 Assembly Internals
+## 🧠 C166 / C167 Assembly Internals
 
 The following listings are **symbolic reconstructions of the emitted instructions and detected OEM byte patterns**, not an address-resolved disassembly of a particular ECU BIN. Memory operands, segment values and branch destinations are represented by symbolic names because they vary with firmware and relocation. Selected fixed instruction bytes are included for reference. Register/condition-code notation follows the C166 instruction set.
 
@@ -304,7 +302,7 @@ The wrapper is reached from the intercepted `BSET` / `JMPR` pair; the original `
 
 ---
 
-# 🧩 Runtime Integration
+## 🧩 Runtime Integration
 
 | Hook | Role | Transfer |
 |:---|:---|:---|
@@ -318,9 +316,9 @@ The program does not implement an independent timed cut, modify NMAX or install 
 
 ---
 
-# 📁 Required Input Files
+## 📁 Required Input Files
 
-## 📄 ECU BIN
+### 📄 ECU BIN
 
 ```text
 032LQ.bin
@@ -328,7 +326,7 @@ The program does not implement an independent timed cut, modify NMAX or install 
 
 Requirements: supported Bosch ME7.5, 1 MiB (1,048,576 bytes), four-cylinder ignition array and compatible hook structures.
 
-## 📋 Matching ME7Info Definition
+### 📋 Matching ME7Info Definition
 
 ```text
 032LQ.ecu
@@ -340,7 +338,7 @@ No MultiMap CSV is required.
 
 ---
 
-# 🗂️ Automatic ECU Variable Detection
+## 🗂️ Automatic ECU Variable Detection
 
 The patcher validates Bosch hardware/software identifiers, VAG part number and software version against the `.ecu` identification records. It does not automatically invoke ME7Info or ME7Check.
 
@@ -363,7 +361,7 @@ The addresses, widths, masks and scaling are resolved from the supplied ECU defi
 
 ---
 
-# 🛡️ Patch Validation
+## 🛡️ Patch Validation
 
 - ✅ BIN size and ECU identity validation
 - ✅ Required signal layout and scaling checks
@@ -380,7 +378,7 @@ Unknown or ambiguous supported patterns cause the patcher to stop instead of gue
 
 ---
 
-# 🔄 Existing LC Reconfiguration
+## 🔄 Existing LC Reconfiguration
 
 ```text
 Input BIN
@@ -394,7 +392,7 @@ Existing V4 code, hash and hook targets are checked before updating its FLASH ca
 
 ---
 
-# 📊 Automatic TunerPro XDF
+## 📊 Automatic TunerPro XDF
 
 The generated XDF points directly to the allocated FLASH calibration block:
 
@@ -413,7 +411,7 @@ The activation input is patcher-only and is not one of the eight XDF constants. 
 
 ---
 
-# ✅ Automatic Checksum Correction
+## ✅ Automatic Checksum Correction
 
 The patcher searches for `me7sum.exe` or `me7sum` beside the script or input BIN. Alternatively, specify the executable with `--me7sum`.
 
@@ -423,7 +421,7 @@ A successful correction produces a separate `_CSOK.bin`. The patcher checks the 
 
 ---
 
-# 📦 Generated Files
+## 📦 Generated Files
 
 Illustrative output names:
 
@@ -439,7 +437,7 @@ Existing output files are not overwritten. Reconfiguration can generate `_LC_2`,
 
 ---
 
-# 🖥️ Console Workflow
+## 🖥️ Console Workflow
 
 ```text
 Load BIN + matching .ecu
@@ -468,7 +466,7 @@ Write LOG + JSON reports
 
 ---
 
-# 🚀 Usage
+## 🚀 Usage
 
 ### Interactive console
 
@@ -492,7 +490,7 @@ On Windows, use `python` or `py -3` in place of `python3`, depending on your Pyt
 
 ---
 
-# 🐧 Linux Installation
+## 🐧 Linux Installation
 
 ```bash
 sudo apt update
@@ -503,7 +501,7 @@ If using the Windows checksum executable on Linux, Wine is additionally required
 
 ---
 
-# 📁 Project Structure
+## 📁 Project Structure
 
 Example local workspace (not a verified listing of the remote repository):
 
@@ -519,13 +517,13 @@ ME7.5-LC-Soft-Cut/
 
 ---
 
-# 🧪 Technical Reports
+## 🧪 Technical Reports
 
 The text log and JSON report include ECU identity, signal addresses and scaling, detected hook offsets, original and replacement bytes, code and FLASH calibration addresses, encoded parameters, protected regions, SHA-256 hashes and validation limits. Checksum status and output filenames are added when writing the reports.
 
 ---
 
-# ⚠️ Important
+## ⚠️ Important
 
 - This version remains a BENCH build; compatibility is not guaranteed for every ME7.5 software version.
 - The exact physical outputs associated with the OEM mask must be traced in the target firmware before describing the intervention as fuel cut, ignition cut or both.
@@ -535,7 +533,7 @@ The text log and JSON report include ECU identity, signal addresses and scaling,
 
 ---
 
-# 🛡️ Disclaimer
+## 🛡️ Disclaimer
 
 This software modifies executable **Bosch ME7.5 ECU firmware** and is intended for educational, research and development purposes.
 
@@ -547,7 +545,7 @@ Checksum success does not validate engine behavior, stack/timing integrity or ha
 
 ---
 
-# 🤝 Contributing
+## 🤝 Contributing
 
 Contributions are welcome!
 
@@ -556,47 +554,53 @@ Contributions are welcome!
 - 🔧 Submit pull requests.
 - 🧪 Validate additional ME7.5 software versions in a controlled bench environment.
 
-[![Open Repository](https://img.shields.io/badge/OPEN-GITHUB%20REPOSITORY-181717?style=for-the-badge&logo=github)](https://github.com/LDRXN/ME7.5-LC-Soft-Cut)
+<p align="center">
+  <a href="https://github.com/LDRXN/ME7.5-LC-Soft-Cut"><img src="https://img.shields.io/badge/OPEN-GITHUB%20REPOSITORY-181717?style=for-the-badge&amp;logo=github" alt="Open Repository"></a>
+</p>
 
 ---
 
-# 📚 Reference
+## 📚 Reference
 
 [Infineon C166 Family Instruction Set Manual](https://www.keil.com/dd/docs/datashts/infineon/c166ism.pdf)
 
 ---
 
-# 📜 License
+## 📜 License
 
 See the repository's applicable license terms. Copyright © 2026 **LDRXN**.
 
 ---
 
-# ❤️ Want to say thank you?
-
-If this project helped you and you would like to show your appreciation, **there is no need to support me financially**.
-
-Instead, if you are willing and able, please consider supporting organizations that help children and people fighting serious illnesses.
+<h2 align="center">❤️ Want to say thank you?</h2>
 
 <p align="center">
-
-[![Support Siepomaga.pl](https://img.shields.io/badge/SUPPORT-SIEPOMAGA.PL-ff4f81?style=for-the-badge)](https://www.siepomaga.pl/)
-[![Support Cancer Fighters](https://img.shields.io/badge/SUPPORT-CANCER%20FIGHTERS-e30613?style=for-the-badge)](https://cancerfighters.pl/)
-
+  If this project helped you and you would like to show your appreciation,<br>
+  <strong>there is no need to support me financially.</strong>
 </p>
 
 <p align="center">
-<strong>Thank you for using my project. ❤️</strong>
+  Instead, if you are willing and able, please consider supporting organizations<br>
+  that help children and people fighting serious illnesses.
 </p>
 
 <p align="center">
-If it helped you, consider helping someone who truly needs it.<br>
-Even a small contribution can make a meaningful difference.
+  <a href="https://www.siepomaga.pl/"><img src="https://img.shields.io/badge/SUPPORT-SIEPOMAGA.PL-ff4f81?style=for-the-badge" alt="Support Siepomaga.pl"></a>
+  <a href="https://cancerfighters.pl/"><img src="https://img.shields.io/badge/SUPPORT-CANCER%20FIGHTERS-e30613?style=for-the-badge" alt="Support Cancer Fighters"></a>
+</p>
+
+<p align="center">
+  <strong>Thank you for using my project. ❤️</strong>
+</p>
+
+<p align="center">
+  If it helped you, consider helping someone who truly needs it.<br>
+  Even a small contribution can make a meaningful difference.
 </p>
 
 ---
 
 <p align="center">
-<strong>Bosch ME7.5 LC Soft Cut</strong><br>
-Made by LDRXN
+  <strong>Bosch ME7.5 LC Soft Cut</strong><br>
+  Made by LDRXN
 </p>
